@@ -4,6 +4,8 @@
 
 Aplicação web para planejar, a cada semestre, **quem ensina o quê, onde e quando**: vincula docentes habilitados às unidades curriculares de um curso e aloca essas aulas nos ambientes de ensino disponíveis, com dias e período definidos.
 
+[![CI](https://github.com/Santozs2/sipae/actions/workflows/ci.yml/badge.svg)](https://github.com/Santozs2/sipae/actions/workflows/ci.yml)
+
 `Node.js 24+` · `Express 4` · `SQLite (node:sqlite)` · sem dependências nativas
 
 > **Sobre este repositório.** Esta é a versão de portfólio do SIPAE, um sistema desenvolvido em dupla e usado pela coordenação de uma unidade do SENAI. O código é o da versão em uso; **todos os dados de docentes são fictícios** (nomes, CPFs e datas de admissão gerados). O repositório original é privado. Veja [Autoria](#autoria).
