@@ -206,6 +206,16 @@ No Windows, `Iniciar SIPAE.bat` faz tudo por dois cliques: confere a versão do 
 
 Para desenvolvimento, use `npm run dev` — reinicia o servidor a cada alteração em `src/`.
 
+### Testes
+
+```bash
+npm test
+```
+
+Testes de contrato da API em `test/`, com o executor nativo do Node (`node:test`), sem dependências extras. Cada arquivo sobe o SIPAE de verdade numa porta livre, com um banco temporário próprio, e conversa com ele por HTTP como o front-end faz (cookie de sessão + `X-CSRF-Token`). Eles conferem status, JSON e mensagens de erro de todas as rotas, e as regras críticas: um docente por unidade, cargo × CT, senha para remover, limites de tentativa, troca do ano letivo, perfis de acesso, auditoria, backup e `/healthz`.
+
+Os testes descrevem o comportamento atual. Se um deles quebrar depois de uma mudança, ou a mudança alterou um comportamento sem querer, ou o teste precisa ser atualizado junto, de propósito.
+
 ### Primeiro acesso
 
 Na primeira abertura o sistema pede a criação do **usuário administrador**, com senha de no mínimo 10 caracteres. **Não existe senha padrão.** Depois disso, o administrador cria as demais contas.
@@ -358,6 +368,7 @@ src/
     alocacoes.js          # vínculos (etapa 1) e alocações (etapa 2)
 
 static/                   # front-end: HTML, CSS e JS sem framework
+test/                     # testes de contrato da API (npm test)
 docs/                     # DER e o diagrama do planejamento inicial
 ```
 

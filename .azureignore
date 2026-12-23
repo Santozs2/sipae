@@ -8,3 +8,4 @@
 node_modules/
 scripts/build_seed.py
 backups/
+test/
