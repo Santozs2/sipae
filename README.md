@@ -8,7 +8,7 @@ Aplicação web para planejar, a cada semestre, **quem ensina o quê, onde e qua
 
 `Node.js 24+` · `Express 4` · `SQLite (node:sqlite)` · sem dependências nativas
 
-> **Sobre este repositório.** Esta é a versão de portfólio do SIPAE, um sistema desenvolvido em dupla e usado pela coordenação de uma unidade do SENAI. O código é o da versão em uso; **todos os dados de docentes são fictícios** (nomes, CPFs e datas de admissão gerados). O repositório original é privado. Veja [Autoria](#autoria).
+> **Sobre este repositório.** Esta é a versão de portfólio do SIPAE, um sistema desenvolvido em grupo e usado pela coordenação de uma unidade do SENAI. O código é o da versão em uso; **todos os dados de docentes são fictícios** (nomes, CPFs e datas de admissão gerados). O repositório original é privado. Veja [Autoria](#autoria).
 
 ---
 
@@ -476,11 +476,11 @@ Observações sobre a origem dos dados:
 
 ## Autoria
 
-Desenvolvido por **Luis Antonio dos Santos Nogueira** e **Daniel Meireles do Rego**, para a coordenação e direção acadêmica do SENAI.
+Desenvolvido em grupo para a coordenação e direção acadêmica do SENAI. **Luis Antonio dos Santos Nogueira** foi o scrum master do grupo e o principal porta-voz com a direção. As principais contribuições no código são de Luis e de **Daniel Meireles do Rego**:
 
 | | Principais contribuições |
 |---|---|
-| **Luis** | Fluxo de alocação em duas etapas (vínculo → ambiente), modularização do back-end, refatoração da UI/UX, turmas, ano letivo ativo, upload de foto dos ambientes, segurança (senha para remoções, limite de login, cabeçalhos HTTP) e infraestrutura (backup automático, `/healthz`, padronização do repositório) |
+| **Luis** | Scrum master e porta-voz do grupo com a direção. No código: fluxo de alocação em duas etapas (vínculo → ambiente), modularização do back-end, refatoração da UI/UX, turmas, ano letivo ativo, upload de foto dos ambientes, segurança (senha para remoções, limite de login, cabeçalhos HTTP) e infraestrutura (backup automático, `/healthz`, testes de contrato, CI e padronização do repositório) |
 | **Daniel** | Catálogo CAI/CT e sua migração versionada, dias e períodos das alocações, atuação do docente em CAI e CT, seleção de ambientes, página inicial e publicação no Azure App Service |
 
 ## Licença
