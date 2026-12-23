@@ -1,0 +1,61 @@
+# Integração contínua: roda em todo PR e em todo push na main. Só valida; não faz deploy.
+name: CI
+
+on:
+  pull_request:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+
+# Um push novo no mesmo PR cancela a execução anterior.
+concurrency:
+  group: ci-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  testes:
+    name: Lint e testes
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v7
+      - uses: actions/setup-node@v7
+        with:
+          node-version-file: .nvmrc
+          cache: npm
+      - run: npm ci
+      - run: npm run lint
+      - run: npm test
+
+  docker:
+    name: Imagem Docker
+    runs-on: ubuntu-latest
+    timeout-minutes: 15
+    steps:
+      - uses: actions/checkout@v7
+      - name: Build da imagem
+        run: docker build -t sipae:ci .
+      - name: Sobe o contêiner em modo produção
+        run: |
+          docker run -d --name sipae -p 8000:8000 \
+            -e SIPAE_ENV=production \
+            -e SIPAE_SECRET_KEY="$(openssl rand -base64 48)" \
+            sipae:ci
+      - name: Espera o HEALTHCHECK ficar healthy
+        run: |
+          for i in $(seq 1 30); do
+            status=$(docker inspect -f '{{.State.Health.Status}}' sipae)
+            echo "tentativa $i: $status"
+            [ "$status" = healthy ] && break
+            [ "$status" = unhealthy ] && exit 1
+            sleep 5
+          done
+          [ "$status" = healthy ]
+          curl -fsS http://127.0.0.1:8000/healthz
+          curl -fsS -o /dev/null http://127.0.0.1:8000/login
+      - name: Log do contêiner
+        if: always()
+        run: docker logs sipae

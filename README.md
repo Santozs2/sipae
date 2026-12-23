@@ -216,6 +216,19 @@ Testes de contrato da API em `test/`, com o executor nativo do Node (`node:test`
 
 Os testes descrevem o comportamento atual. Se um deles quebrar depois de uma mudança, ou a mudança alterou um comportamento sem querer, ou o teste precisa ser atualizado junto, de propósito.
 
+`npm run lint` roda o ESLint (regras recomendadas, sem regras de estilo) no back-end, nos scripts e nos testes. O `static/` ainda está fora do lint.
+
+### Integração contínua
+
+O workflow `.github/workflows/ci.yml` roda em todo PR e em todo push na `main`, com dois jobs:
+
+| Job | O que faz |
+|---|---|
+| **Lint e testes** | `npm ci`, `npm run lint` e `npm test`, na versão do Node do `.nvmrc` |
+| **Imagem Docker** | monta a imagem, sobe o contêiner em modo produção e espera o `HEALTHCHECK` ficar *healthy* |
+
+Ele só valida, não publica nada. Para que um PR com teste quebrado **não possa ser mergeado**, um administrador do repositório precisa ativar em *Settings → Branches* (ou *Rules*) uma regra para a `main` com **Require status checks to pass**, marcando os checks **Lint e testes** e **Imagem Docker**.
+
 ### Primeiro acesso
 
 Na primeira abertura o sistema pede a criação do **usuário administrador**, com senha de no mínimo 10 caracteres. **Não existe senha padrão.** Depois disso, o administrador cria as demais contas.
@@ -369,6 +382,8 @@ src/
 
 static/                   # front-end: HTML, CSS e JS sem framework
 test/                     # testes de contrato da API (npm test)
+.github/workflows/ci.yml  # integração contínua (lint, testes e imagem Docker)
+eslint.config.js          # configuração do lint (npm run lint)
 docs/                     # DER e o diagrama do planejamento inicial
 ```
 
