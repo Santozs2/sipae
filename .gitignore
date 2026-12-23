@@ -1,0 +1,10 @@
+sipae.db
+sipae.db-shm
+sipae.db-wal
+sipae-service*.log
+.azure-deploy-session/
+sipae-appservice.zip
+initial-sipae.db
+sipae-backup-*.db
+backups/
+node_modules/

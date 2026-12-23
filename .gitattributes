@@ -1,0 +1,16 @@
+# Quebra de linha padrão do repositório: LF, em qualquer sistema (Windows, Linux, Azure).
+# Evita diffs e "conflitos" falsos quando o mesmo arquivo é salvo com CRLF numa máquina e LF em outra.
+* text=auto eol=lf
+
+# Scripts do Windows precisam de CRLF para rodar no cmd.exe.
+*.bat text eol=crlf
+*.cmd text eol=crlf
+
+# Binários: nunca converter.
+*.png binary
+*.jpg binary
+*.jpeg binary
+*.ico binary
+*.xlsx binary
+*.db binary
+*.zip binary

@@ -1,0 +1,520 @@
+<!doctype html>
+<html lang="pt-BR">
+
+<head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+    <meta name="theme-color" content="#11151c">
+    <title>SIPAE · Gestão acadêmica</title>
+    <link rel="stylesheet" href="/static/style.css">
+</head>
+
+<body>
+    <header class="topbar">
+        <div class="brand"><span class="brandmark">S</span>
+            <div><b>SIPAE</b><small>GESTÃO ACADÊMICA</small></div>
+        </div>
+        <div class="user"><button type="button" id="yearBtn" class="year-btn" aria-haspopup="dialog" title="Trocar o ano letivo"><svg class="ico" width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="18" rx="2" /><path d="M16 2v4M8 2v4M3 10h18" /></svg><span class="year-text"><small>Ano letivo</small><b id="yearLabel">—</b></span><svg class="year-chev" width="12" height="12" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.5" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="m6 9 6 6 6-6" /></svg></button><span class="user-avatar" id="userAvatar">S</span><span id="signedUser">Área da coordenação /
+                direção</span><button id="changePassBtn" class="logout"><svg class="ico" width="16" height="16"
+                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                    stroke-linejoin="round" aria-hidden="true">
+                    <circle cx="7.5" cy="15.5" r="5.5" />
+                    <path d="m21 2-9.6 9.6" />
+                    <path d="m15.5 7.5 3 3L22 7l-3-3" />
+                </svg><span>Alterar senha</span></button><button id="logoutBtn" class="logout"><svg class="ico"
+                    width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M9 21H5a2 2 0 0 1-2-2V5a2 2 0 0 1 2-2h4" />
+                    <path d="m16 17 5-5-5-5" />
+                    <path d="M21 12H9" />
+                </svg><span>Sair</span></button></div>
+    </header>
+    <div class="shell">
+        <aside class="sidebar">
+            <div class="nav-label">PLANEJAMENTO</div><button class="nav active" data-page="welcome"><svg class="ico"
+                    width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="m3 10 9-7 9 7" />
+                    <path d="M5 9v12h14V9" />
+                    <path d="M9 21v-7h6v7" />
+                </svg><span class="nav-text">Boas-vindas</span></button><button class="nav" data-page="alloc"><svg
+                    class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <rect x="3" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="3" width="7" height="7" rx="1.5" />
+                    <rect x="3" y="14" width="7" height="7" rx="1.5" />
+                    <rect x="14" y="14" width="7" height="7" rx="1.5" />
+                </svg><span class="nav-text">Alocação docente</span></button><button class="nav"
+                data-page="teachers"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg><span class="nav-text">Docentes</span><em id="navTeachers"></em></button><button class="nav"
+                data-page="courses"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" />
+                    <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" />
+                </svg><span class="nav-text">Cursos</span></button><button class="nav" data-page="units"><svg
+                    class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                    stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                    <path d="M8 6h13" />
+                    <path d="M8 12h13" />
+                    <path d="M8 18h13" />
+                    <path d="M3 6h.01" />
+                    <path d="M3 12h.01" />
+                    <path d="M3 18h.01" />
+                </svg><span class="nav-text">Unidades curriculares</span><em id="navUnits"></em></button><button
+                class="nav" data-page="classes"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2" />
+                    <circle cx="9" cy="7" r="4" />
+                    <path d="M22 21v-2a4 4 0 0 0-3-3.87" />
+                    <path d="M16 3.13a4 4 0 0 1 0 7.75" />
+                </svg><span class="nav-text">Turmas</span><em id="navClasses"></em></button><button
+                class="nav" data-page="places"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+                    <circle cx="12" cy="10" r="3" />
+                </svg><span class="nav-text">Ambientes de ensino</span></button>
+            <div class="nav-label admin-nav hidden">ADMINISTRAÇÃO</div><button class="nav admin-nav hidden"
+                data-page="users"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10z" />
+                    <path d="M9 12l2 2 4-4" />
+                </svg><span class="nav-text">Usuários</span></button><button class="nav admin-nav hidden"
+                data-page="audit"><svg class="ico" width="20" height="20" viewBox="0 0 24 24" fill="none"
+                    stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                    aria-hidden="true">
+                    <path d="M3 12a9 9 0 1 0 3-6.7L3 8" />
+                    <path d="M3 3v5h5" />
+                    <path d="M12 7v5l4 2" />
+                </svg><span class="nav-text">Log de alterações</span></button>
+            <div class="side-foot">SIPAE <span>·</span> Planejamento de ambientes</div>
+        </aside>
+        <main>
+            <section class="page-head">
+                <div>
+                    <div class="eyebrow"><i></i> PLANEJAMENTO ACADÊMICO</div>
+                    <h1 id="title">Bem-vindo ao <strong>SIPAE</strong></h1>
+                    <p id="subtitle">Veja o fluxo de preenchimento e comece o planejamento acadêmico.</p>
+                </div>
+                <div class="stats">
+                    <div><b id="countTeachers">0</b><small>professores</small></div>
+                    <div><b id="countCourses">0</b><small>cursos</small></div>
+                    <div><b id="countAlloc">0</b><small>alocações</small></div>
+                </div>
+            </section>
+            <section id="welcomePage" class="welcome-page">
+                <div class="welcome-banner">
+                    <div class="welcome-eyebrow">BOAS-VINDAS AO SIPAE</div>
+                    <h2>Seu planejamento acadêmico, passo a passo</h2>
+                    <p>Organize docentes, cursos, unidades curriculares, ambientes e horários em um único fluxo.</p>
+                    <button class="primary" id="startPlanningBtn">Iniciar preenchimento <span>→</span></button>
+                </div>
+                <div class="welcome-flow">
+                    <article class="welcome-step"><span class="welcome-number">01</span>
+                        <div>
+                            <h3>Cadastre os docentes</h3>
+                            <p>Informe os dados e selecione se cada docente pode atuar em CAI, CT ou nos dois.</p>
+                        </div><button class="welcome-link" data-go-page="teachers">Abrir docentes
+                            <span>→</span></button>
+                    </article>
+                    <article class="welcome-step"><span class="welcome-number">02</span>
+                        <div>
+                            <h3>Revise cursos e unidades</h3>
+                            <p>Confira os cursos oferecidos e, em seguida, as unidades curriculares, semestres e cargas
+                                horárias.</p>
+                        </div>
+                        <div class="welcome-links"><button class="welcome-link" data-go-page="courses">Ver cursos
+                                <span>→</span></button><button class="welcome-link" data-go-page="units">Ver unidades
+                                <span>→</span></button></div>
+                    </article>
+                    <article class="welcome-step"><span class="welcome-number">03</span>
+                        <div>
+                            <h3>Vincule docente e unidades</h3>
+                            <p>Escolha o docente, o curso e as unidades curriculares que ele ministrará.</p>
+                        </div><button class="welcome-link" data-go-page="alloc">Fazer vínculos <span>→</span></button>
+                    </article>
+                    <article class="welcome-step"><span class="welcome-number">04</span>
+                        <div>
+                            <h3>Defina ambientes e horários</h3>
+                            <p>Selecione o ambiente, o período (manhã ou tarde) e os dias da semana da alocação.</p>
+                        </div><button class="welcome-link" data-go-page="alloc">Definir alocações
+                            <span>→</span></button>
+                    </article>
+                    <article class="welcome-step"><span class="welcome-number">05</span>
+                        <div>
+                            <h3>Revise as alocações salvas</h3>
+                            <p>Confira docente, curso, unidade, ambiente, dias e período na lista de alocações.</p>
+                        </div><button class="welcome-link" data-go-page="alloc">Ver alocações <span>→</span></button>
+                    </article>
+                </div>
+                <div class="welcome-tip"><b>Para começar</b><span>Cadastre ou revise docentes, cursos, unidades e
+                        ambientes. Depois siga para a alocação docente.</span></div>
+            </section>
+            <section id="allocPage" class="alloc-page hidden">
+                <section id="linkFlow" class="panel">
+                    <div class="panel-top"><b><span class="red"><svg class="ico" width="20" height="20"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M10 13a5 5 0 0 0 7.54.54l3-3a5 5 0 0 0-7.07-7.07l-1.72 1.71" />
+                                    <path d="M14 11a5 5 0 0 0-7.54-.54l-3 3a5 5 0 0 0 7.07 7.07l1.71-1.71" />
+                                </svg></span> <span id="linkTitle">Vincular professor às unidades
+                                curriculares</span></b><span class="step-count">Etapa 1 de 2 <i
+                                class="on"></i><i></i></span></div>
+                    <div class="steps two">
+                        <section class="step">
+                            <div class="step-title"><span class="num">1</span>
+                                <div><b>Professor</b><small>Selecione o docente responsável</small></div><span
+                                    class="step-icon"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <circle cx="12" cy="8" r="4" />
+                                        <path d="M4 21v-1a6 6 0 0 1 6-6h4a6 6 0 0 1 6 6v1" />
+                                    </svg></span>
+                            </div>
+                            <div class="label-row"><label>Professores disponíveis</label><small
+                                    id="availableCount"></small></div><input id="teacherSearch" class="search"
+                                placeholder="Buscar por nome ou atuação...">
+                            <div id="teacherList" class="pick-list"></div>
+                            <div id="selectedTeacher" class="hint-bottom">Nenhum professor selecionado</div>
+                        </section>
+                        <section class="step">
+                            <div class="step-title"><span class="num">2</span>
+                                <div><b>Curso e unidade curricular</b><small>Defina o curso e as unidades</small></div><span class="step-icon"><svg class="ico" width="20"
+                                        height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor"
+                                        stroke-width="2" stroke-linecap="round" stroke-linejoin="round"
+                                        aria-hidden="true">
+                                        <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" />
+                                        <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" />
+                                    </svg></span>
+                            </div><label>Curso técnico ou CAI <i>*</i></label><select id="courseSelect" class="control">
+                                <option value="">Selecione primeiro um professor</option>
+                            </select>
+                            <div class="label-row unit-label"><label>Unidades curriculares <i>*</i></label><small
+                                    id="unitCount">0 selecionadas</small></div><input id="unitSearch" class="search" placeholder="Buscar unidade curricular">
+                            <div id="unitList" class="unit-list empty">Selecione um curso para ver suas unidades
+                                curriculares.</div>
+                            <div class="hint-bottom" id="courseHint">Curso técnico ou CAI</div>
+                        </section>
+                    </div>
+                    <div class="panel-foot"><span class="status-icon"><svg class="ico" width="16" height="16"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 6 9 17l-5-5" />
+                            </svg></span>
+                        <div><b id="linkFootTitle">Novo vínculo</b><small id="linkFootHint">Professor · Curso e unidades
+                                curriculares</small></div>
+                        <div class="foot-actions"><button class="text-btn" id="clearBtn">Limpar</button><button
+                                class="secondary" id="saveLinkBtn"
+                                title="Salva o vínculo agora; os ambientes podem ser definidos depois">Salvar sem
+                                ambiente</button><button class="primary" id="goPlaceBtn"
+                                title="Salva o vínculo e abre a etapa 2">Ir para ambientes</button></div>
+                    </div>
+                </section>
+                <section id="linkHistory" class="panel history">
+                    <div class="panel-top"><b>Professores vinculados</b><span class="muted" id="linkTotal">Vínculos
+                            salvos — edite ou exclua</span></div>
+                    <div class="toolbar"><input class="search" id="linkTableSearch"
+                            placeholder="Buscar por professor, curso, unidade ou ambiente"></div>
+                    <div class="table-wrap">
+                        <table>
+                            <thead>
+                                <tr>
+                                    <th>DOCENTE</th>
+                                    <th>CURSOS</th>
+                                    <th>UNIDADES CURRICULARES</th>
+                                    <th>AMBIENTES</th>
+                                    <th>AÇÕES</th>
+                                </tr>
+                            </thead>
+                            <tbody id="linkRows"></tbody>
+                        </table>
+                    </div>
+                </section>
+                <section id="placeFlow" class="panel hidden">
+                    <div class="panel-top"><div class="flow-title"><button type="button" class="secondary back-btn" id="backLinkBtn"
+                                title="Voltar para professor e curso/unidade curricular"><svg class="ico" width="16"
+                                    height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M15 18l-6-6 6-6" />
+                                </svg><span>Voltar</span></button><b><span class="red"><svg class="ico" width="20" height="20"
+                                    viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                    <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+                                    <circle cx="12" cy="10" r="3" />
+                                </svg></span> Ambientes de atuação</b></div><span class="step-count">Etapa 2 de 2 <i
+                                class="on"></i><i class="on"></i></span></div>
+                    <div class="steps">
+                        <section class="step">
+                            <div class="step-title"><span class="num">1</span>
+                                <div><b>Professor vinculado</b><small>Somente professores com curso/UC salvos</small>
+                                </div>
+                            </div>
+                            <div class="label-row"><label>Professores vinculados</label><small
+                                    id="linkedTeacherCount"></small></div><input id="linkedTeacherSearch" class="search"
+                                placeholder="Buscar professor vinculado...">
+                            <div id="linkedTeacherList" class="pick-list"></div>
+                            <div id="linkedTeacherHint" class="hint-bottom">Nenhum professor selecionado</div>
+                        </section>
+                        <section class="step">
+                            <div class="step-title"><span class="num">2</span>
+                                <div><b>Unidades curriculares</b><small>Já definidas na etapa 1</small></div><span
+                                    class="step-icon"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M2 4h6a4 4 0 0 1 4 4v13a3 3 0 0 0-3-3H2z" />
+                                        <path d="M22 4h-6a4 4 0 0 0-4 4v13a3 3 0 0 1 3-3h7z" />
+                                    </svg></span>
+                            </div>
+                            <div class="label-row"><label>Unidades <i>*</i></label>
+                                <div class="label-tools"><small id="linkCount" title="Selecionadas">0</small><button
+                                        class="link-btn hidden" id="toggleAllLinks">Marcar todas</button></div>
+                            </div>
+                            <div id="linkList" class="unit-list empty">Selecione um professor vinculado para ver as
+                                unidades curriculares dele.</div>
+                            <div id="linkHint" class="hint-bottom">Marque as unidades que usarão os ambientes escolhidos
+                            </div>
+                        </section>
+                        <section class="step">
+                            <div class="step-title"><span class="num">3</span>
+                                <div><b>Ambiente de atuação</b><small>Vincule um ou mais locais de ensino</small></div>
+                                <span class="step-icon"><svg class="ico" width="20" height="20" viewBox="0 0 24 24"
+                                        fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"
+                                        stroke-linejoin="round" aria-hidden="true">
+                                        <path d="M20 10c0 6-8 12-8 12S4 16 4 10a8 8 0 0 1 16 0z" />
+                                        <circle cx="12" cy="10" r="3" />
+                                    </svg></span>
+                            </div>
+                            <div class="schedule-box"><label class="field-label" for="allocationPeriod">Período
+                                    <i>*</i></label><select id="allocationPeriod" class="control">
+                                    <option value="">Selecione o período</option>
+                                    <option value="manha">Manhã</option>
+                                    <option value="tarde">Tarde</option>
+                                    <option value="integral">Integral (manhã e tarde)</option>
+                                </select>
+                                <div class="label-row schedule-label"><label>Dias da semana
+                                        <i>*</i></label><small>Selecione um ou mais</small></div>
+                                <div class="weekday-grid"><label title="Segunda-feira"><input class="weekday-check"
+                                            type="checkbox" value="1"> Seg</label><label title="Terça-feira"><input
+                                            class="weekday-check" type="checkbox" value="2"> Ter</label><label
+                                        title="Quarta-feira"><input class="weekday-check" type="checkbox" value="3">
+                                        Qua</label><label title="Quinta-feira"><input class="weekday-check"
+                                            type="checkbox" value="4"> Qui</label><label title="Sexta-feira"><input
+                                            class="weekday-check" type="checkbox" value="5"> Sex</label><label
+                                        title="Sábado"><input class="weekday-check" type="checkbox" value="6">
+                                        Sáb</label><label title="Domingo"><input class="weekday-check" type="checkbox"
+                                            value="7"> Dom</label></div><small class="schedule-help">A seleção vale para
+                                    as unidades e ambientes marcados.</small>
+                            </div>
+                            <div class="label-row"><label>Ambientes disponíveis <i>*</i></label><small id="placeCount">0
+                                    selecionados</small></div>
+                            <p class="place-schedule-warn" id="placeScheduleWarn" hidden><svg viewBox="0 0 24 24"
+                                    width="14" height="14" fill="none" stroke="currentColor" stroke-width="2"
+                                    stroke-linecap="round" aria-hidden="true">
+                                    <circle cx="12" cy="12" r="9" />
+                                    <path d="M12 7v6l3.5 2" />
+                                </svg>Escolha o período e os dias acima para ver quais ambientes já estão ocupados.</p>
+                            <div id="placeFilters" class="place-filters" role="group" aria-label="Filtrar ambientes">
+                            </div><input id="placeSearch" class="search" type="search" aria-label="Buscar ambiente"
+                                placeholder="Buscar pelo nome do ambiente">
+                            <div id="placeSelected" class="sel-strip"></div>
+                            <div id="placeList" class="unit-list place-col empty">Selecione um professor vinculado para
+                                ver os ambientes.</div>
+                            <div class="hint-bottom">Os ambientes marcados substituem os atuais das unidades
+                                selecionadas</div>
+                        </section>
+                    </div>
+                    <div class="panel-foot"><span class="status-icon"><svg class="ico" width="16" height="16"
+                                viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"
+                                stroke-linecap="round" stroke-linejoin="round" aria-hidden="true">
+                                <path d="M20 6 9 17l-5-5" />
+                            </svg></span>
+                        <div><b id="placeFootTitle">Alocação</b><small id="placeFootHint">Professor vinculado · Unidades
+                                curriculares · Ambientes de atuação</small></div>
+                        <div class="foot-actions"><button
+                                class="text-btn" id="clearPlaceBtn">Limpar</button><button class="primary"
+                                id="saveBtn">Salvar</button></div>
+                    </div>
+                </section>
+            </section>
+            <section id="teachersPage" class="panel hidden">
+                <div class="panel-top"><b>Docentes cadastrados</b>
+                    <div class="panel-tools"><span class="muted" id="teacherTotal"></span><button class="primary"
+                            id="addTeacherBtn">Novo docente</button></div>
+                </div>
+                <div class="unit-kpis teacher-kpis" id="teacherKpis" role="group" aria-label="Resumo e filtro por situação dos docentes"></div>
+                <div class="toolbar teacher-toolbar"><input class="search" id="teacherTableSearch" type="search"
+                        placeholder="Buscar por nome, CPF, cargo ou contrato" aria-label="Buscar docente"><select
+                        class="control filter" id="teacherCargoFilter" aria-label="Filtrar por cargo">
+                        <option value="all">Todos os cargos</option>
+                        <option value="IFP1">IFP 1</option>
+                        <option value="IFP2">IFP 2</option>
+                        <option value="IFP3">IFP 3</option>
+                        <option value="PROF">Professor</option>
+                        <option value="PROF_ES">Professor Educação Superior</option>
+                        <option value="none">Sem cargo</option>
+                    </select><select class="control filter" id="teacherTypeFilter" aria-label="Filtrar por atuação">
+                        <option value="all">CAI e CT</option>
+                        <option value="CAI">Atua em CAI</option>
+                        <option value="CT">Atua em CT</option>
+                    </select><select class="control filter" id="teacherSort" aria-label="Ordenar docentes">
+                        <option value="nome">Nome (A–Z)</option>
+                        <option value="recentes">Admissão mais recente</option>
+                        <option value="antigos">Admissão mais antiga</option>
+                    </select><button type="button" class="text-btn" id="teacherClearFilters" hidden>Limpar filtros</button></div>
+                <div class="teacher-grid" id="teacherRows" aria-live="polite"></div>
+                <div class="pager hidden" id="teacherPager"></div>
+            </section>
+            <section id="coursesPage" class="panel hidden">
+                <div class="panel-top"><b>Cursos cadastrados</b>
+                    <div class="panel-tools"><span class="muted" id="courseTotal"></span><button class="primary"
+                            id="addCourseBtn">Novo curso</button></div>
+                </div>
+                <div class="toolbar"><select class="control filter" id="courseFilter">
+                        <option value="all">Todos os tipos</option>
+                        <option>CAI</option>
+                        <option>CT</option>
+                    </select><input class="search" id="courseSearch"
+                        placeholder="Buscar curso por nome ou unidade curricular"></div>
+                <div id="courseCards" class="course-grid"></div>
+            </section>
+            <section id="unitsPage" class="panel hidden">
+                <div class="panel-top"><b>Unidades curriculares</b>
+                    <div class="panel-tools"><span class="muted" id="unitTotal" aria-live="polite"></span><button
+                            class="primary" id="addUnitPageBtn">Nova unidade</button></div>
+                </div>
+                <div class="unit-kpis" id="unitKpis" role="group" aria-label="Resumo das unidades curriculares"></div>
+                <div class="toolbar unit-toolbar"><select class="control filter" id="unitCourseFilter"
+                        aria-label="Filtrar por curso">
+                        <option value="all">Todos os cursos</option>
+                    </select><input class="search" id="unitPageSearch" type="search"
+                        placeholder="Buscar unidade ou curso" aria-label="Buscar unidade curricular ou curso">
+                    <div class="unit-toolbar-actions"><button type="button" class="text-btn" id="unitClearFilters"
+                            hidden>Limpar filtros</button><button type="button" class="text-btn" id="unitToggleAll"
+                            hidden>Expandir todos</button></div>
+                </div>
+                <div id="unitGroups" class="unit-groups"></div>
+            </section>
+            <section id="classesPage" class="panel hidden">
+                <div class="panel-top"><b>Turmas</b>
+                    <div class="panel-tools"><span class="muted" id="classTotal" aria-live="polite"></span><button
+                            class="primary" id="addClassBtn">Nova turma</button></div>
+                </div>
+                <div class="unit-kpis class-kpis" id="classKpis" role="group" aria-label="Resumo das turmas"></div>
+                <div class="toolbar unit-toolbar"><select class="control filter" id="classTypeFilter"
+                        aria-label="Filtrar por tipo de curso">
+                        <option value="all">CAI e CT</option>
+                        <option value="CAI">Só CAI</option>
+                        <option value="CT">Só CT</option>
+                    </select><input class="search" id="classSearch" type="search"
+                        placeholder="Buscar curso" aria-label="Buscar curso">
+                    <div class="unit-toolbar-actions"><button type="button" class="text-btn" id="classClearFilters"
+                            hidden>Limpar filtros</button><button type="button" class="text-btn" id="classToggleAll"
+                            hidden>Expandir todos</button></div>
+                </div>
+                <div id="classGroups" class="unit-groups"></div>
+            </section>
+            <section id="placesPage" class="panel hidden">
+                <div class="panel-top"><b>Ambientes de ensino</b>
+                    <div class="panel-tools"><span class="muted" id="placeTotal"></span><button class="primary"
+                            id="addPlaceBtn">Novo ambiente</button></div>
+                </div>
+                <div class="toolbar"><input class="search" id="placeTableSearch" placeholder="Buscar ambiente"></div>
+                <div id="placeCards" class="place-grid"></div>
+            </section>
+            <section id="usersPage" class="panel hidden">
+                <div class="panel-top"><b>Usuários do SIPAE</b>
+                    <div class="panel-tools"><span class="muted" id="usersTotal"></span><button class="primary"
+                            id="addUserBtn">Novo usuário</button></div>
+                </div>
+                <div class="toolbar">
+                    <p class="muted">Administradores podem gerenciar usuários e consultar o histórico. Operadores podem
+                        usar as telas de planejamento.</p>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>USUÁRIO</th>
+                                <th>PERFIL</th>
+                                <th>STATUS</th>
+                                <th>CRIADO EM</th>
+                                <th>AÇÕES</th>
+                            </tr>
+                        </thead>
+                        <tbody id="userRows"></tbody>
+                    </table>
+                </div>
+            </section>
+            <section id="auditPage" class="panel hidden">
+                <div class="panel-top"><b>Log de alterações</b><span class="muted" id="auditTotal"></span></div>
+                <div class="toolbar">
+                    <p class="muted">Histórico de alterações registradas com usuário responsável e data/hora.</p>
+                </div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>DATA E HORA</th>
+                                <th>USUÁRIO</th>
+                                <th>AÇÃO</th>
+                                <th>CADASTRO</th>
+                                <th>REGISTRO</th>
+                                <th>CAMPOS ALTERADOS</th>
+                            </tr>
+                        </thead>
+                        <tbody id="auditRows"></tbody>
+                    </table>
+                </div>
+            </section>
+            <section id="historyPanel" class="panel history hidden">
+                <div class="panel-top"><b>Alocações</b><span class="muted">Professor, unidade curricular e ambiente de
+                        atuação</span></div>
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>DOCENTE</th>
+                                <th>CURSO / UNIDADE CURRICULAR</th>
+                                <th>SEMESTRE</th>
+                                <th>AMBIENTE</th>
+                                <th>DIAS / PERÍODO</th>
+                                <th></th>
+                            </tr>
+                        </thead>
+                        <tbody id="allocationRows"></tbody>
+                    </table>
+                </div>
+            </section>
+            <div id="toast" class="toast" popover="manual" role="status" aria-live="polite"></div>
+        </main>
+    </div>
+    <dialog id="editorDialog" class="editor-dialog"></dialog>
+    <dialog id="teacherDialog" class="editor-dialog detail-dialog"></dialog>
+    <dialog id="courseDialog" class="editor-dialog detail-dialog"></dialog>
+    <dialog id="confirmDialog" class="editor-dialog confirm-dialog">
+        <form method="dialog" class="editor-form">
+            <div class="editor-head">
+                <div><small>CONFIRMAÇÃO</small>
+                    <h2 id="confirmTitle">Confirmar</h2>
+                </div>
+            </div>
+            <div class="editor-fields">
+                <p id="confirmText"></p>
+            </div>
+            <div class="editor-actions"><button type="button" class="text-btn" id="confirmNo">Cancelar</button><button
+                    type="button" class="primary" id="confirmYes">Confirmar</button></div>
+        </form>
+    </dialog>
+    <script src="/static/app.js"></script>
+</body>
+
+</html>

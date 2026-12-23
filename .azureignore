@@ -1,0 +1,10 @@
+*.db
+*.db-shm
+*.db-wal
+*.log
+*.xlsx
+*.png
+.azure-deploy-session/
+node_modules/
+scripts/build_seed.py
+backups/
