@@ -27,6 +27,7 @@ Aplicação web para planejar, a cada semestre, **quem ensina o quê, onde e qua
 - [Dados iniciais](#dados-iniciais)
 - [Solução de problemas](#solução-de-problemas)
 - [Autoria](#autoria)
+- [Licença](#licença)
 
 ---
 
@@ -453,3 +454,7 @@ Desenvolvido por **Luis Antonio dos Santos Nogueira** e **Daniel Meireles do Reg
 |---|---|
 | **Luis** | Fluxo de alocação em duas etapas (vínculo → ambiente), modularização do back-end, refatoração da UI/UX, turmas, ano letivo ativo, upload de foto dos ambientes, segurança (senha para remoções, limite de login, cabeçalhos HTTP) e infraestrutura (backup automático, `/healthz`, padronização do repositório) |
 | **Daniel** | Catálogo CAI/CT e sua migração versionada, dias e períodos das alocações, atuação do docente em CAI e CT, seleção de ambientes, página inicial e publicação no Azure App Service |
+
+## Licença
+
+Distribuído sob a licença [MIT](LICENSE). Os dados de docentes em `seed.json` são fictícios; cursos, unidades curriculares e ambientes pertencem ao SENAI e são incluídos apenas para demonstração.
